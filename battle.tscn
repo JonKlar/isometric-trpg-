@@ -1,0 +1,673 @@
+[gd_scene load_steps=31 format=4 uid="uid://bfxcrgukyjq8e"]
+
+[ext_resource type="Script" uid="uid://b135lqkmurjki" path="res://scripts/battle.gd" id="1_dw4jg"]
+[ext_resource type="Texture2D" uid="uid://cko2ndl60s505" path="res://assets/tiles/spritesheet.png" id="1_ip7xm"]
+[ext_resource type="Texture2D" uid="uid://d3o8be3brangn" path="res://assets/tiles/iso_tile_export.png" id="2_oxp8w"]
+[ext_resource type="Texture2D" uid="uid://b73ypgcvbaih2" path="res://assets/characters/classes/MiniSwordMan.png" id="3_7sfm4"]
+[ext_resource type="Script" uid="uid://cewyxqpod37yk" path="res://scripts/tile_map_layer.gd" id="3_i431l"]
+[ext_resource type="Script" uid="uid://cxqqpwhk6u52q" path="res://scripts/effect_layer.gd" id="4_6t8i5"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_oxp8w"]
+resource_name = "test tileset"
+texture = ExtResource("1_ip7xm")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+10:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+0:9/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+6:9/0/texture_origin = Vector2i(0, 8)
+6:9/0/modulate = Color(1, 1, 1, 0.737255)
+7:9/0 = 0
+8:9/0 = 0
+0:10/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+3:10/0 = 0
+4:10/0 = 0
+5:10/0 = 0
+6:10/0 = 0
+7:10/0 = 0
+8:10/0 = 0
+9:10/0 = 0
+10:10/0 = 0
+9:6/0 = 0
+3:8/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7sfm4"]
+resource_name = "test tiles 2"
+texture = ExtResource("2_oxp8w")
+texture_region_size = Vector2i(32, 32)
+0:1/0 = 0
+0:1/0/texture_origin = Vector2i(0, -8)
+1:1/0 = 0
+1:1/0/texture_origin = Vector2i(0, -8)
+2:1/0 = 0
+2:1/0/texture_origin = Vector2i(0, -8)
+3:1/0 = 0
+3:1/0/texture_origin = Vector2i(0, -8)
+4:1/0 = 0
+4:1/0/texture_origin = Vector2i(0, -8)
+5:1/0 = 0
+5:1/0/texture_origin = Vector2i(0, -8)
+6:1/0 = 0
+6:1/0/texture_origin = Vector2i(0, -8)
+7:1/0 = 0
+7:1/0/texture_origin = Vector2i(0, -8)
+8:1/0 = 0
+8:1/0/texture_origin = Vector2i(0, -8)
+9:1/0 = 0
+9:1/0/texture_origin = Vector2i(0, -8)
+10:1/0 = 0
+10:1/0/texture_origin = Vector2i(0, -8)
+13:1/0 = 0
+13:1/0/texture_origin = Vector2i(0, -8)
+14:1/0 = 0
+14:1/0/texture_origin = Vector2i(0, -8)
+15:1/0 = 0
+15:1/0/texture_origin = Vector2i(0, -8)
+0:2/0 = 0
+0:2/0/texture_origin = Vector2i(0, -8)
+1:2/0 = 0
+1:2/0/texture_origin = Vector2i(0, -8)
+2:2/0 = 0
+2:2/0/texture_origin = Vector2i(0, -8)
+3:2/0 = 0
+3:2/0/texture_origin = Vector2i(0, -8)
+4:2/0 = 0
+4:2/0/texture_origin = Vector2i(0, -8)
+5:2/0 = 0
+5:2/0/texture_origin = Vector2i(0, -8)
+6:2/0 = 0
+6:2/0/texture_origin = Vector2i(0, -8)
+7:2/0 = 0
+7:2/0/texture_origin = Vector2i(0, -8)
+8:2/0 = 0
+8:2/0/texture_origin = Vector2i(0, -8)
+9:2/0 = 0
+9:2/0/texture_origin = Vector2i(0, -8)
+10:2/0 = 0
+10:2/0/texture_origin = Vector2i(0, -8)
+11:2/0 = 0
+11:2/0/texture_origin = Vector2i(0, -8)
+12:2/0 = 0
+12:2/0/texture_origin = Vector2i(0, -8)
+13:2/0 = 0
+13:2/0/texture_origin = Vector2i(0, -8)
+14:2/0 = 0
+14:2/0/texture_origin = Vector2i(0, -8)
+15:2/0 = 0
+15:2/0/texture_origin = Vector2i(0, -8)
+0:3/0 = 0
+0:3/0/texture_origin = Vector2i(0, -8)
+1:3/0 = 0
+1:3/0/texture_origin = Vector2i(0, -8)
+2:3/0 = 0
+2:3/0/texture_origin = Vector2i(0, -8)
+3:3/0 = 0
+4:3/0 = 0
+4:3/0/texture_origin = Vector2i(0, -8)
+5:3/0 = 0
+5:3/0/texture_origin = Vector2i(0, -8)
+6:3/0 = 0
+6:3/0/texture_origin = Vector2i(0, -8)
+7:3/0 = 0
+7:3/0/texture_origin = Vector2i(0, -8)
+8:3/0 = 0
+8:3/0/texture_origin = Vector2i(0, -8)
+9:3/0 = 0
+9:3/0/texture_origin = Vector2i(0, -8)
+10:3/0 = 0
+10:3/0/texture_origin = Vector2i(0, -8)
+11:3/0 = 0
+12:3/0 = 0
+12:3/0/texture_origin = Vector2i(0, -8)
+13:3/0 = 0
+13:3/0/texture_origin = Vector2i(0, -8)
+14:3/0 = 0
+14:3/0/texture_origin = Vector2i(0, -8)
+15:3/0 = 0
+15:3/0/texture_origin = Vector2i(0, -8)
+0:4/0 = 0
+0:4/0/texture_origin = Vector2i(0, -8)
+1:4/0 = 0
+1:4/0/texture_origin = Vector2i(0, -8)
+2:4/0 = 0
+2:4/0/texture_origin = Vector2i(0, -8)
+3:4/0 = 0
+3:4/0/texture_origin = Vector2i(0, -8)
+4:4/0 = 0
+4:4/0/texture_origin = Vector2i(0, -8)
+5:4/0 = 0
+5:4/0/texture_origin = Vector2i(0, -8)
+6:4/0 = 0
+6:4/0/texture_origin = Vector2i(0, -8)
+7:4/0 = 0
+7:4/0/texture_origin = Vector2i(0, -8)
+8:4/0 = 0
+8:4/0/texture_origin = Vector2i(0, -8)
+9:4/0 = 0
+9:4/0/texture_origin = Vector2i(0, -8)
+10:4/0 = 0
+10:4/0/texture_origin = Vector2i(0, -8)
+11:4/0 = 0
+11:4/0/texture_origin = Vector2i(0, -8)
+12:4/0 = 0
+12:4/0/texture_origin = Vector2i(0, -8)
+13:4/0 = 0
+13:4/0/texture_origin = Vector2i(0, -8)
+14:4/0 = 0
+14:4/0/texture_origin = Vector2i(0, -8)
+15:4/0 = 0
+15:4/0/texture_origin = Vector2i(0, -8)
+0:5/0 = 0
+0:5/0/texture_origin = Vector2i(0, -8)
+1:5/0 = 0
+1:5/0/texture_origin = Vector2i(0, -8)
+2:5/0 = 0
+2:5/0/texture_origin = Vector2i(0, -8)
+3:5/0 = 0
+3:5/0/texture_origin = Vector2i(0, -8)
+4:5/0 = 0
+4:5/0/texture_origin = Vector2i(0, -8)
+5:5/0 = 0
+5:5/0/texture_origin = Vector2i(0, -8)
+6:5/0 = 0
+6:5/0/texture_origin = Vector2i(0, -8)
+7:5/0 = 0
+7:5/0/texture_origin = Vector2i(0, -8)
+8:5/0 = 0
+8:5/0/texture_origin = Vector2i(0, -8)
+9:5/0 = 0
+9:5/0/texture_origin = Vector2i(0, -8)
+10:5/0 = 0
+10:5/0/texture_origin = Vector2i(0, -8)
+11:5/0 = 0
+11:5/0/texture_origin = Vector2i(0, -8)
+12:5/0 = 0
+12:5/0/texture_origin = Vector2i(0, -8)
+13:5/0 = 0
+13:5/0/texture_origin = Vector2i(0, -8)
+14:5/0 = 0
+14:5/0/texture_origin = Vector2i(0, -8)
+15:5/0 = 0
+15:5/0/texture_origin = Vector2i(0, -8)
+0:6/0 = 0
+0:6/0/texture_origin = Vector2i(0, -8)
+1:6/0 = 0
+1:6/0/texture_origin = Vector2i(0, -8)
+2:6/0 = 0
+2:6/0/texture_origin = Vector2i(0, -8)
+3:6/0 = 0
+3:6/0/texture_origin = Vector2i(0, -8)
+4:6/0 = 0
+4:6/0/texture_origin = Vector2i(0, -8)
+5:6/0 = 0
+5:6/0/texture_origin = Vector2i(0, -8)
+6:6/0 = 0
+6:6/0/texture_origin = Vector2i(0, -8)
+7:6/0 = 0
+7:6/0/texture_origin = Vector2i(0, -8)
+12:6/0 = 0
+12:6/0/texture_origin = Vector2i(0, -8)
+13:6/0 = 0
+13:6/0/texture_origin = Vector2i(0, -8)
+14:6/0 = 0
+14:6/0/texture_origin = Vector2i(0, -8)
+15:6/0 = 0
+15:6/0/texture_origin = Vector2i(0, -8)
+0:7/0 = 0
+0:7/0/texture_origin = Vector2i(0, -8)
+1:7/0 = 0
+1:7/0/texture_origin = Vector2i(0, -8)
+2:7/0 = 0
+2:7/0/texture_origin = Vector2i(0, -8)
+3:7/0 = 0
+3:7/0/texture_origin = Vector2i(0, -8)
+4:7/0 = 0
+4:7/0/texture_origin = Vector2i(0, -8)
+5:7/0 = 0
+5:7/0/texture_origin = Vector2i(0, -8)
+6:7/0 = 0
+6:7/0/texture_origin = Vector2i(0, -8)
+7:7/0 = 0
+7:7/0/texture_origin = Vector2i(0, -8)
+8:7/0 = 0
+8:7/0/texture_origin = Vector2i(0, -8)
+9:7/0 = 0
+9:7/0/texture_origin = Vector2i(0, -8)
+10:7/0 = 0
+10:7/0/texture_origin = Vector2i(0, -8)
+12:7/0 = 0
+12:7/0/texture_origin = Vector2i(0, -8)
+13:7/0 = 0
+13:7/0/texture_origin = Vector2i(0, -8)
+14:7/0 = 0
+14:7/0/texture_origin = Vector2i(0, -8)
+15:7/0 = 0
+15:7/0/texture_origin = Vector2i(0, -8)
+0:8/0 = 0
+0:8/0/texture_origin = Vector2i(0, -8)
+1:8/0 = 0
+1:8/0/texture_origin = Vector2i(0, -8)
+2:8/0 = 0
+2:8/0/texture_origin = Vector2i(0, -8)
+3:8/0 = 0
+3:8/0/texture_origin = Vector2i(0, -8)
+4:8/0 = 0
+4:8/0/texture_origin = Vector2i(0, -8)
+5:8/0 = 0
+5:8/0/texture_origin = Vector2i(0, -8)
+6:8/0 = 0
+6:8/0/texture_origin = Vector2i(0, -8)
+7:8/0 = 0
+7:8/0/texture_origin = Vector2i(0, -8)
+8:8/0 = 0
+8:8/0/texture_origin = Vector2i(0, -8)
+9:8/0 = 0
+9:8/0/texture_origin = Vector2i(0, -8)
+10:8/0 = 0
+10:8/0/texture_origin = Vector2i(0, -8)
+11:8/0 = 0
+11:8/0/texture_origin = Vector2i(0, -8)
+12:8/0 = 0
+12:8/0/texture_origin = Vector2i(0, -8)
+13:8/0 = 0
+13:8/0/texture_origin = Vector2i(0, -8)
+14:8/0 = 0
+14:8/0/texture_origin = Vector2i(0, -8)
+15:8/0 = 0
+15:8/0/texture_origin = Vector2i(0, -8)
+0:9/0 = 0
+0:9/0/texture_origin = Vector2i(0, -8)
+1:9/0 = 0
+1:9/0/texture_origin = Vector2i(0, -8)
+2:9/0 = 0
+2:9/0/texture_origin = Vector2i(0, -8)
+3:9/0 = 0
+3:9/0/texture_origin = Vector2i(0, -8)
+4:9/0 = 0
+4:9/0/texture_origin = Vector2i(0, -8)
+5:9/0 = 0
+5:9/0/texture_origin = Vector2i(0, -8)
+6:9/0 = 0
+6:9/0/texture_origin = Vector2i(0, -8)
+7:9/0 = 0
+7:9/0/texture_origin = Vector2i(0, -8)
+8:9/0 = 0
+8:9/0/texture_origin = Vector2i(0, -8)
+9:9/0 = 0
+9:9/0/texture_origin = Vector2i(0, -8)
+10:9/0 = 0
+10:9/0/texture_origin = Vector2i(0, -8)
+11:9/0 = 0
+11:9/0/texture_origin = Vector2i(0, -8)
+12:9/0 = 0
+12:9/0/texture_origin = Vector2i(0, -8)
+13:9/0 = 0
+13:9/0/texture_origin = Vector2i(0, -8)
+14:9/0 = 0
+14:9/0/texture_origin = Vector2i(0, -8)
+15:9/0 = 0
+15:9/0/texture_origin = Vector2i(0, -8)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+11:1/0 = 0
+11:1/0/texture_origin = Vector2i(0, -8)
+12:1/0 = 0
+12:1/0/texture_origin = Vector2i(0, -8)
+8:6/0 = 0
+8:6/0/texture_origin = Vector2i(0, -8)
+9:6/0 = 0
+9:6/0/texture_origin = Vector2i(0, -8)
+10:6/0 = 0
+10:6/0/texture_origin = Vector2i(0, -8)
+11:6/0 = 0
+11:6/0/texture_origin = Vector2i(0, -8)
+
+[sub_resource type="TileSet" id="TileSet_w7wwj"]
+tile_shape = 1
+tile_layout = 5
+tile_size = Vector2i(32, 16)
+sources/0 = SubResource("TileSetAtlasSource_oxp8w")
+sources/1 = SubResource("TileSetAtlasSource_7sfm4")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i431l"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6t8i5"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw4jg"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0npn6"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(96, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhv3b"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(128, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lcjiy"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(160, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7sfm4"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(0, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aacmo"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(32, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rggsl"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(64, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fljlq"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(96, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ol6im"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1i6x"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sl0w2"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_elvfr"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4s0ev"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pihy1"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slotg"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ix8ov"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bx4lf"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22sa7"]
+atlas = ExtResource("3_7sfm4")
+region = Rect2(160, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aacmo"]
+animations = [{
+"frames": [{
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_i431l")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_6t8i5")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_dw4jg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0npn6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhv3b")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_lcjiy")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7sfm4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aacmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rggsl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fljlq")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ol6im")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1i6x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sl0w2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_elvfr")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4s0ev")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pihy1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slotg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ix8ov")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bx4lf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_22sa7")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_dw4jg")
+
+[node name="TileMapLayer0" type="TileMapLayer" parent="."]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAAAAcAAQAGAAMAAAAAAAgAAQAEAAMAAAAAAAkAAQAGAAMAAAABAAkAAQAGAAMAAAABAAgAAQAGAAMAAAABAAcAAQAGAAEAAAABAAYAAQAGAAMAAAABAAUAAQAGAAMAAAABAAQAAQAGAAEAAAAAAAQAAQAEAAMAAAAAAAMAAQAGAAMAAAAAAAIAAQAEAAMAAAAAAAEAAQAFAAMAAAAAAAAAAQAGAAMAAAAAAAUAAQAGAAMAAAAAAAYAAQAFAAMAAAABAAMAAQAFAAMAAAABAAIAAQAGAAMAAAABAAEAAQAEAAMAAAABAAAAAQAGAAMAAAADAAAAAQAGAAMAAAAEAAAAAQAGAAMAAAAFAAAAAQAFAAMAAAAFAAEAAQAGAAMAAAAGAAEAAQAGAAMAAAAHAAEAAQAEAAMAAAAIAAEAAQAGAAMAAAAJAAEAAQAGAAMAAAAJAAAAAQAGAAMAAAAIAAAAAQAGAAMAAAAEAAEAAQAGAAMAAAADAAEAAQAGAAMAAAADAAIAAQAEAAMAAAACAAIAAQAGAAMAAAACAAMAAQAEAAMAAAACAAEAAQAGAAMAAAACAAQAAQAGAAMAAAACAAYAAQAEAAMAAAACAAcAAQAGAAMAAAACAAgAAQAEAAMAAAACAAkAAQAGAAEAAAADAAkAAQAGAAEAAAADAAgAAQAGAAMAAAADAAcAAQAEAAMAAAADAAYAAQAEAAMAAAAEAAUAAQAGAAMAAAAEAAQAAQAGAAMAAAAEAAYAAQAGAAMAAAAEAAcAAQAGAAEAAAAEAAgAAQAEAAMAAAAEAAkAAQAGAAMAAAADAAUAAQAFAAMAAAADAAQAAQAEAAMAAAAFAAkAAQAGAAMAAAAFAAgAAQAEAAMAAAAFAAcAAQAEAAMAAAAEAAMAAQAFAAMAAAAEAAIAAQAKAAYAAAAJAAMAAQAGAAMAAAAJAAgAAQAGAAMAAAAIAAgAAQAEAAMAAAAHAAkAAQAGAAMAAAAFAAMAAQAEAAMAAAAGAAMAAQAGAAMAAAAGAAQAAQAGAAMAAAAHAAQAAQAGAAMAAAAGAAkAAQAGAAMAAAAGAAgAAQAGAAMAAAAFAAYAAQAFAAMAAAAFAAUAAQAGAAMAAAAFAAQAAQAGAAEAAAAFAAIAAQAFAAMAAAADAAMAAQAGAAMAAAAGAAUAAQAGAAMAAAAHAAUAAQAGAAMAAAAIAAYAAQAGAAMAAAAIAAMAAQAGAAMAAAAIAAIAAQAFAAMAAAAHAAMAAQAEAAMAAAAGAAIAAQAGAAMAAAAHAAIAAQAGAAMAAAAIAAcAAQAGAAMAAAAIAAkAAQAGAAEAAAAHAAcAAQAGAAMAAAAHAAYAAQAEAAMAAAAGAAYAAQAFAAMAAAAGAAcAAQAGAAMAAAAHAAgAAQAEAAMAAAAHAAAAAQAGAAMAAAAGAAAAAQAGAAMAAAAJAAcAAQAGAAEAAAAJAAYAAQAGAAEAAAAJAAUAAQAGAAMAAAAJAAQAAQAGAAEAAAAIAAUAAQAFAAMAAAAIAAQAAQAGAAMAAAAJAAIAAQAGAAEAAAACAAAAAQAGAAMAAAAJAAkAAQAGAAMAAAACAAUAAQAFAAMAAAA=")
+tile_set = SubResource("TileSet_w7wwj")
+script = ExtResource("3_i431l")
+
+[node name="EffectLayer" type="TileMapLayer" parent="TileMapLayer0"]
+z_index = 1
+z_as_relative = false
+y_sort_enabled = true
+tile_set = SubResource("TileSet_w7wwj")
+script = ExtResource("4_6t8i5")
+
+[node name="TileMapLayer1" type="TileMapLayer" parent="."]
+z_index = 2
+y_sort_enabled = true
+position = Vector2(0, -16)
+tile_map_data = PackedByteArray("AAAAAAkAAQAEAAMAAAAAAAAAAQAEAAMAAAAAAAEAAQAMAAEAABAJAAYAAQALAAUAAAAEAAIAAQALAAUAAAAHAAEAAQALAAUAAAADAAcAAQALAAUAAAAFAAIAAQAKAAUAAAADAAIAAQAJAAUAAAAEAAcAAQAJAAUAAAAIAAYAAQAIAAUAAAA=")
+tile_set = SubResource("TileSet_w7wwj")
+script = ExtResource("3_i431l")
+
+[node name="EffectLayer" type="TileMapLayer" parent="TileMapLayer1"]
+z_index = 3
+z_as_relative = false
+y_sort_enabled = true
+tile_set = SubResource("TileSet_w7wwj")
+script = ExtResource("4_6t8i5")
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="."]
+z_index = 4
+y_sort_enabled = true
+position = Vector2(0, -32)
+tile_map_data = PackedByteArray("AAAAAAkAAQAEAAMAAAAAAAAAAQAEAAMAAAAJAAYAAQAKAAUAAAAFAAIAAQAMAAEAAAA=")
+tile_set = SubResource("TileSet_w7wwj")
+script = ExtResource("3_i431l")
+
+[node name="EffectLayer" type="TileMapLayer" parent="TileMapLayer2"]
+z_index = 5
+z_as_relative = false
+y_sort_enabled = true
+tile_set = SubResource("TileSet_w7wwj")
+script = ExtResource("4_6t8i5")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(9, 76)
+scale = Vector2(1e-05, 1e-05)
+zoom = Vector2(4, 4)
+
+[node name="allies" type="Node2D" parent="."]
+
+[node name="knight" type="Node2D" parent="allies"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="allies/knight"]
+z_index = 2
+position = Vector2(-78, 31)
+scale = Vector2(1.7, 1.7)
+sprite_frames = SubResource("SpriteFrames_aacmo")
+animation = &"death"
+autoplay = "idle"
+
+[node name="enemies" type="Node2D" parent="."]
+
+[node name="HighlightMarker" type="Sprite2D" parent="."]
+texture = ExtResource("1_ip7xm")
+region_enabled = true
+region_rect = Rect2(203.937, 324.986, 0.335022, 0)
